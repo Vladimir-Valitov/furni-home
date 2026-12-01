@@ -1,22 +1,114 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>VELORA HOME | Furniture Store</title>
-    <link rel="stylesheet" href="./assets/fonts/fonts.css">
-    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="./css/style.css" />
     <script src="./js/main.js" defer></script>
   </head>
   <body class="page">
     <header class="header">
-      <a class="header__logo" href="./" aria-label="Velora Home - Главная">
+      <button
+        class="header__menu-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="header-navigation"
+      >
+        <img
+          class="header__menu-icon"
+          src="./assets/icons/menu.svg"
+          alt=""
+          width="24"
+          height="24"
+        />
+      </button>
+      <a class="header__logo" href="./" aria-label="Velora Home - Home">
         <img
           class="header__logo-image"
-          src="../assets/images/logo-velora-home.svg"
+          src="./assets/images/logo-velora-home.svg"
           alt="Velora Home"
-        >
+          width="144"
+          height="36"
+        />
       </a>
+      <nav
+        class="header__nav"
+        id="header-navigation"
+        aria-label="Main navigation"
+      >
+        <ul class="header__nav-list">
+          <li class="header__nav-item">
+            <a class="header__link" href="./" aria-current="page">Home</a>
+          </li>
+          <li class="header__nav-item">
+            <a class="header__link" href="#0">Products</a>
+          </li>
+          <li class="header__nav-item">
+            <a class="header__link" href="#0">Categories</a>
+          </li>
+          <li class="header__nav-item">
+            <a class="header__link" href="#0">About</a>
+          </li>
+          <li class="header__nav-item">
+            <a class="header__link" href="#0">Contact Us</a>
+          </li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <button
+          class="header__search-button"
+          type="button"
+          aria-label="Open search"
+          aria-expanded="false"
+          aria-controls="header-search"
+        >
+          <img
+            class="header__search-icon"
+            src="./assets/icons/search.svg"
+            alt=""
+            width="24"
+            height="24"
+          />
+        </button>
+        <a class="header__cart" href="./cart.html" aria-label="Shopping cart">
+          <img
+            class="header__cart-icon"
+            src="./assets/icons/cart.svg"
+            alt=""
+            width="24"
+            height="24"
+          />
+        </a>
+        <a
+          class="header__profile"
+          href="./profile.html"
+          aria-label="User profile"
+        >
+          <img
+            class="header__profile-icon"
+            src="./assets/icons/profile.svg"
+            alt=""
+            width="24"
+            height="24"
+          />
+        </a>
+      </div>
+      <form class="header__search" id="header-search" role="search" hidden>
+        <label class="header__search-label" for="site-search">
+          Поиск товаров
+        </label>
+        <input
+          class="header__search-input"
+          id="site-search"
+          type="search"
+          name="q"
+          placeholder="Найти мебель..."
+        />
+        <button class="header__search-submit" type="submit">Найти</button>
+      </form>
     </header>
     <main class="content"></main>
   </body>
