@@ -40,12 +40,29 @@ blockquote {
   display: none;
 }
 
+.header__nav.is-open {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: block;
+  padding: 24px 16px;
+  background-color: #fff;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 10%);
+}
+
 .header__nav-list {
   display: flex;
   list-style: none;
   margin: 0;
   padding: 0;
   gap: 32px;
+}
+
+.header__nav.is-open .header__nav-list {
+  flex-direction: column;
+  gap: 20px;
 }
 
 .header__link {
@@ -204,5 +221,10 @@ blockquote {
   .header__nav {
     display: block;
     justify-self: center;
+  }
+
+  .header__nav.is-open .header__nav-list {
+    flex-direction: row;
+    gap: 32px;
   }
 }
