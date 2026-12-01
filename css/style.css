@@ -1,3 +1,7 @@
+:root {
+  --header-height: 100px;
+}
+
 *,
 *::before,
 *::after {
@@ -22,10 +26,11 @@ blockquote {
 
 .header {
   position: relative;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 100px;
+  min-height: var(--header-height);
   padding-inline: 16px;
   gap: 4px;
 }
@@ -166,6 +171,21 @@ blockquote {
   cursor: pointer;
 }
 
+.hero {
+  min-height: calc(825px + var(--header-height));
+  margin-top: calc(-1 * var(--header-height));
+  background-image: url("../assets/images/hero-desktop.webp");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.hero__container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
 @media (max-width: 374px) {
   .header {
     padding-inline: 12px;
@@ -201,6 +221,10 @@ blockquote {
   .header__actions {
     justify-self: end;
   }
+
+  .hero {
+    min-height: calc(589px + var(--header-height));
+  }
 }
 
 /* Desktop и шире */
@@ -226,5 +250,9 @@ blockquote {
   .header__nav.is-open .header__nav-list {
     flex-direction: row;
     gap: 32px;
+  }
+
+  .hero {
+    min-height: calc(980px + var(--header-height));
   }
 }
