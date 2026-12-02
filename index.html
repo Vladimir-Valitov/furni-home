@@ -97,7 +97,13 @@
           />
         </a>
       </div>
-      <form class="header__search" id="header-search" role="search" hidden>
+      <form
+        class="header__search"
+        id="header-search"
+        role="search"
+        autocomplete="off"
+        hidden
+      >
         <label class="header__search-label" for="site-search">
           Search furniture
         </label>
@@ -107,8 +113,17 @@
           type="search"
           name="q"
           placeholder="Search furniture..."
+          autocomplete="off"
+          aria-controls="header-search-history"
+          aria-expanded="false"
         />
         <button class="header__search-submit" type="submit">Search</button>
+        <ul
+          class="header__search-history"
+          id="header-search-history"
+          aria-label="Recent searches"
+          hidden
+        ></ul>
       </form>
     </header>
     <main class="content">
@@ -120,6 +135,295 @@
               Explore different categories. Find the best deals.
             </p>
             <a href="#0" class="hero__button">Shop Now</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="categories">
+        <div class="categories__container">
+          <h2 class="categories__title">Explore by Category</h2>
+
+          <div class="categories__sidebar">
+            <div class="categories__controls">
+              <form
+                class="categories__search"
+                id="categories-search"
+                role="search"
+                autocomplete="off"
+              >
+                <label
+                  class="categories__search-label visually-hidden"
+                  for="categories-search-input"
+                >
+                  Search furniture
+                </label>
+
+                <button
+                  class="categories__search-submit"
+                  type="submit"
+                  aria-label="Search"
+                >
+                  <img
+                    class="categories__search-icon"
+                    src="./assets/icons/search-gray.svg"
+                    alt=""
+                    width="24"
+                    height="24"
+                  />
+                </button>
+
+                <input
+                  class="categories__search-input"
+                  id="categories-search-input"
+                  type="search"
+                  name="q"
+                  placeholder="Search"
+                  autocomplete="off"
+                  aria-controls="categories-search-history"
+                  aria-expanded="false"
+                />
+
+                <ul
+                  class="categories__search-history"
+                  id="categories-search-history"
+                  aria-label="Recent searches"
+                  hidden
+                ></ul>
+              </form>
+              <button
+                class="categories__menu-toggle"
+                type="button"
+                aria-label="Open categories menu"
+                aria-expanded="false"
+                aria-controls="categories-navigation"
+              >
+                <img
+                  class="categories__menu-icon"
+                  src="./assets/icons/categories-menu.svg"
+                  alt=""
+                  width="39"
+                  height="35"
+                />
+              </button>
+            </div>
+
+            <div class="categories__scroll-area">
+              <nav
+                class="categories__menu"
+                id="categories-navigation"
+                aria-label="Furniture categories"
+              >
+                <ul class="categories__list">
+                  <li class="categories__list-item">
+                    <a href="#0" class="categories__link" aria-current="true"
+                      >Bedroom</a
+                    >
+                  </li>
+                  <li class="categories__list-item">
+                    <a href="#0" class="categories__link">Dining Room</a>
+                  </li>
+                  <li class="categories__list-item">
+                    <a href="#0" class="categories__link">Meeting Room</a>
+                  </li>
+                  <li class="categories__list-item">
+                    <a href="#0" class="categories__link">Workspace</a>
+                  </li>
+                  <li class="categories__list-item">
+                    <a href="#0" class="categories__link">Living Room</a>
+                  </li>
+                  <li class="categories__list-item">
+                    <a href="#0" class="categories__link">Kitchen</a>
+                  </li>
+                  <li class="categories__list-item">
+                    <a href="#0" class="categories__link">Living Space</a>
+                  </li>
+                </ul>
+              </nav>
+              <div
+                class="categories__nav"
+                role="group"
+                aria-label="Category list controls"
+              >
+                <div class="categories__scrollbar" aria-hidden="true">
+                  <div class="categories__scrollbar-thumb"></div>
+                </div>
+                <button
+                  class="categories__nav-button"
+                  type="button"
+                  data-scroll-direction="up"
+                  aria-label="Scroll categories up"
+                >
+                  <img
+                    class="categories__nav-icon"
+                    src="./assets/icons/icon-arrow-up.svg"
+                    alt=""
+                    width="24"
+                    height="24"
+                  />
+                </button>
+                <button
+                  class="categories__nav-button categories__nav-button--next"
+                  type="button"
+                  data-scroll-direction="down"
+                  aria-label="Scroll categories down"
+                >
+                  <img
+                    class="categories__nav-icon"
+                    src="./assets/icons/icon-arrow-down.svg"
+                    alt=""
+                    width="24"
+                    height="24"
+                  />
+                </button>
+              </div>
+            </div>
+            <button class="categories__button" type="button">
+              <span class="categories__button-text"> All Categories </span>
+              <img
+                class="categories__button-icon"
+                src="./assets/icons/icon-arrow-right.svg"
+                alt=""
+                width="24"
+                height="24"
+              />
+            </button>
+          </div>
+
+          <div class="categories__cards">
+            <!-- Bedroom -->
+            <article class="categories__card categories__card--featured">
+              <img
+                class="categories__card-image"
+                src="./assets/images/bedroom.webp"
+                alt="Modern bedroom with a double bed"
+                width="1200"
+                height="700"
+                loading="lazy"
+              />
+
+              <h3 class="categories__card-title">Bedroom</h3>
+
+              <a
+                href="#0"
+                class="categories__card-link"
+                aria-label="Explore Bedroom category"
+              >
+                Explore
+              </a>
+            </article>
+
+            <!-- Dining Room -->
+            <article class="categories__card">
+              <img
+                class="categories__card-image"
+                src="./assets/images/dining-room.webp"
+                alt="Dining room with a table and chairs"
+                width="1200"
+                height="700"
+                loading="lazy"
+              />
+
+              <h3 class="categories__card-title">Dining Room</h3>
+
+              <a
+                href="#0"
+                class="categories__card-link"
+                aria-label="Explore Dining Room category"
+              >
+                Explore
+              </a>
+            </article>
+
+            <!-- Meeting Room -->
+            <article class="categories__card">
+              <img
+                class="categories__card-image"
+                src="./assets/images/living-space.webp"
+                alt="Open-plan interior with a dining area"
+                width="1200"
+                height="700"
+                loading="lazy"
+              />
+
+              <h3 class="categories__card-title">Meeting Room</h3>
+
+              <a
+                href="#0"
+                class="categories__card-link"
+                aria-label="Explore Meeting Room category"
+              >
+                Explore
+              </a>
+            </article>
+
+            <!-- Workspace -->
+            <article class="categories__card">
+              <img
+                class="categories__card-image"
+                src="./assets/images/workspace.webp"
+                alt="Workspace with a laptop on a desk"
+                width="1200"
+                height="700"
+                loading="lazy"
+              />
+
+              <h3 class="categories__card-title">Workspace</h3>
+
+              <a
+                href="#0"
+                class="categories__card-link"
+                aria-label="Explore Workspace category"
+              >
+                Explore
+              </a>
+            </article>
+
+            <!-- Living Room -->
+            <article class="categories__card">
+              <img
+                class="categories__card-image"
+                src="./assets/images/living-room.webp"
+                alt="Living room with sofas and a coffee table"
+                width="1200"
+                height="700"
+                loading="lazy"
+              />
+
+              <h3 class="categories__card-title">Living Room</h3>
+
+              <a
+                href="#0"
+                class="categories__card-link"
+                aria-label="Explore Living Room category"
+              >
+                Explore
+              </a>
+            </article>
+
+            <!-- Kitchen -->
+            <article class="categories__card">
+              <img
+                class="categories__card-image"
+                src="./assets/images/kitchen.webp"
+                alt="Modern kitchen with a large island"
+                width="1200"
+                height="700"
+                loading="lazy"
+              />
+
+              <h3 class="categories__card-title">Kitchen</h3>
+
+              <a
+                href="#0"
+                class="categories__card-link"
+                aria-label="Explore Kitchen category"
+              >
+                Explore
+              </a>
+            </article>
+            <p class="categories__empty" role="status" hidden>
+              No categories found
+            </p>
           </div>
         </div>
       </section>
