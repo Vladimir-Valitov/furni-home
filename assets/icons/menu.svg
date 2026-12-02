@@ -4,11 +4,8 @@
   height="24"
   viewBox="0 0 24 24"
   fill="none"
-  stroke="#07484A"
-  stroke-width="2"
-  stroke-linecap="round"
 >
-  <path d="M3 6H21" />
-  <path d="M3 12H21" />
-  <path d="M3 18H21" />
+  <rect x="0" y="1" width="24" height="3" rx="1" fill="#07484A" />
+  <rect x="0" y="11" width="24" height="3" rx="1" fill="#07484A" />
+  <rect x="0" y="21" width="24" height="3" rx="1" fill="#07484A" />
 </svg>
