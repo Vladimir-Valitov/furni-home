@@ -286,7 +286,7 @@ searchPanel.addEventListener("focusout", () => {
 const categoriesMenu = document.querySelector(".categories__menu");
 
 const categoriesScrollButtons = document.querySelectorAll(
-  "[data-scroll-direction]"
+  ".categories__nav-button[data-scroll-direction]"
 );
 
 const scrollbarTrack = document.querySelector(
@@ -821,3 +821,209 @@ categoriesSearchHistory.addEventListener("keydown", (event) => {
 
 // Первоначальная фильтрация
 filterCategoryCards();
+
+
+
+ // ========================================
+ // POPULAR PRODUCTS — HORIZONTAL SCROLL
+ // ========================================
+
+ const productsList = document.querySelector(".popular-products__list");
+ const productsScrollbar = document.querySelector(".popular-products__scrollbar");
+ const productsScrollbarThumb = document.querySelector(".popular-products__scrollbar-thumb");
+
+ const productsScrollButtons = document.querySelectorAll(
+   ".popular-products__nav-button[data-scroll-direction]"
+ );
+
+ if (productsList && productsScrollbar && productsScrollbarThumb) {
+   const updateProductsScroll = () => {
+     const visibleWidth = productsList.clientWidth;
+     const contentWidth = productsList.scrollWidth;
+     const scrollLeft = productsList.scrollLeft;
+
+     const maxScrollLeft = Math.max(0, contentWidth - visibleWidth);
+
+     // Обновляем состояние стрелок
+     productsScrollButtons.forEach((button) => {
+       const direction = button.dataset.scrollDirection;
+
+       if (direction === "left") {
+         button.disabled = scrollLeft <= 1;
+       }
+
+       if (direction === "right") {
+         button.disabled = scrollLeft >= maxScrollLeft - 1;
+       }
+     });
+
+     // Рассчитываем ширину ползунка
+     const trackWidth = productsScrollbar.clientWidth;
+
+     if (trackWidth === 0 || contentWidth === 0) {
+       return;
+     }
+
+     const thumbWidth = Math.min(
+       trackWidth,
+       Math.max(20, trackWidth * (visibleWidth / contentWidth))
+     );
+
+     const maxThumbLeft = trackWidth - thumbWidth;
+
+     // Рассчитываем положение ползунка
+     const progress = maxScrollLeft > 0
+       ? Math.min(1, Math.max(0, scrollLeft / maxScrollLeft))
+       : 0;
+
+     productsScrollbarThumb.style.width = `${thumbWidth}px`;
+     productsScrollbarThumb.style.left = `${progress * maxThumbLeft}px`;
+   };
+
+   // Прокрутка на одну карточку
+   productsScrollButtons.forEach((button) => {
+     button.addEventListener("click", () => {
+       const card = productsList.querySelector(".popular-products__list-item");
+
+       if (!card) {
+         return;
+       }
+
+       const styles = getComputedStyle(productsList);
+       const gap = parseFloat(styles.columnGap) || 0;
+       const scrollStep = card.getBoundingClientRect().width + gap;
+
+       const direction = button.dataset.scrollDirection;
+       const scrollAmount = direction === "left" ? -scrollStep : scrollStep;
+
+       productsList.scrollBy({
+         left: scrollAmount,
+         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+           ? "auto"
+           : "smooth",
+       });
+     });
+   });
+
+   // Синхронизация ползунка с прокруткой
+   productsList.addEventListener("scroll", updateProductsScroll);
+
+   // Пересчёт при изменении размеров окна
+   window.addEventListener("resize", updateProductsScroll);
+
+   // Первоначальное состояние
+   updateProductsScroll();
+ }
+
+
+ // ========================================
+// POPULAR PRODUCTS — CARD ACTIONS
+// ========================================
+
+const productCards = document.querySelectorAll(
+  ".popular-products__card"
+);
+
+function closeProductActions(card) {
+  const button = card.querySelector(
+    ".popular-products__card-menu-toggle"
+  );
+
+  const overlay = card.querySelector(
+    ".popular-products__card-overlay"
+  );
+
+  if (!button || !overlay) {
+    return;
+  }
+
+  overlay.classList.remove("is-open");
+
+  button.setAttribute("aria-expanded", "false");
+}
+
+
+
+// Сброс открытых оверлеев при переходе на Desktop
+const desktopProductActionsQuery = window.matchMedia(
+  "(min-width: 1280px)"
+);
+
+desktopProductActionsQuery.addEventListener("change", (event) => {
+  if (!event.matches) {
+    return;
+  }
+
+  productCards.forEach((card) => {
+    closeProductActions(card);
+  });
+});
+
+
+
+productCards.forEach((card) => {
+  const button = card.querySelector(
+    ".popular-products__card-menu-toggle"
+  );
+
+  const overlay = card.querySelector(
+    ".popular-products__card-overlay"
+  );
+
+  if (!button || !overlay) {
+    return;
+  }
+
+  button.addEventListener("click", () => {
+  const shouldOpen = !overlay.classList.contains("is-open");
+
+  productCards.forEach((productCard) => {
+    closeProductActions(productCard);
+  });
+
+  if (shouldOpen) {
+    overlay.classList.add("is-open");
+    button.setAttribute("aria-expanded", "true");
+  }
+  });
+});
+
+
+document.addEventListener("click", (event) => {
+  const clickedInsideCard = event.target.closest(
+    ".popular-products__card"
+  );
+
+  if (clickedInsideCard) {
+    return;
+  }
+
+  productCards.forEach((card) => {
+    closeProductActions(card);
+  });
+});
+
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") {
+    return;
+  }
+
+  productCards.forEach((card) => {
+    const overlay = card.querySelector(
+      ".popular-products__card-overlay"
+    );
+
+    if (!overlay?.classList.contains("is-open")) {
+      return;
+    }
+
+    const button = card.querySelector(
+      ".popular-products__card-menu-toggle"
+    );
+
+    closeProductActions(card);
+
+    button?.focus();
+  });
+});
